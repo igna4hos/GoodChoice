@@ -6,27 +6,44 @@ struct HistoryView: View {
     @State private var sortOption: HistorySortOption = .date
     @State private var selectedEvaluation: ProductEvaluation?
     @State private var searchText = ""
+    @State private var showFavouritesOnly = false
 
     var body: some View {
         Group {
             if store.isSignedIn {
                 List {
-                    ForEach(sections) { section in
-                        Section(section.title) {
-                            ForEach(section.records) { record in
-                                if let product = store.product(for: record.productBarcode) {
-                                    let evaluation = store.evaluation(for: product)
-                                    Button {
-                                        selectedEvaluation = evaluation
-                                    } label: {
-                                        HistoryRowView(record: record, product: product, evaluation: evaluation)
-                                    }
-                                    .buttonStyle(.plain)
-                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                        Button(role: .destructive) {
-                                            store.deleteHistoryRecord(record.id)
+                    if sections.isEmpty {
+                        emptyState
+                    } else {
+                        ForEach(sections) { section in
+                            Section(section.title) {
+                                ForEach(section.records) { record in
+                                    if let product = store.product(for: record.productBarcode) {
+                                        let evaluation = store.evaluation(for: product)
+                                        Button {
+                                            selectedEvaluation = evaluation
                                         } label: {
-                                            Label("history.delete", systemImage: "trash")
+                                            HistoryRowView(record: record, product: product, evaluation: evaluation)
+                                        }
+                                        .buttonStyle(.plain)
+                                        .swipeActions(edge: .leading, allowsFullSwipe: true) {
+                                            let isFav = store.isFavourite(barcode: product.barcode)
+                                            Button {
+                                                store.toggleFavourite(barcode: product.barcode)
+                                            } label: {
+                                                Label(
+                                                    isFav ? LocalizedStringKey("history.favourites.remove") : LocalizedStringKey("history.favourites.add"),
+                                                    systemImage: isFav ? "star.slash.fill" : "star.fill"
+                                                )
+                                            }
+                                            .tint(isFav ? .gray : .yellow)
+                                        }
+                                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                                            Button(role: .destructive) {
+                                                store.deleteHistoryRecord(record.id)
+                                            } label: {
+                                                Label("history.delete", systemImage: "trash")
+                                            }
                                         }
                                     }
                                 }
@@ -47,6 +64,12 @@ struct HistoryView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Toggle(isOn: $showFavouritesOnly) {
+                        Label("history.filter.favourites", systemImage: "star.fill")
+                    }
+
+                    Divider()
+
                     Picker("history.sort.title", selection: $sortOption) {
                         ForEach(HistorySortOption.allCases) { option in
                             Text(LocalizedStringKey(option.titleKey)).tag(option)
@@ -71,6 +94,20 @@ struct HistoryView: View {
         }
     }
 
+    private var emptyState: some View {
+        Section {
+            HStack {
+                Spacer()
+                Text("history.empty.search")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 20)
+                Spacer()
+            }
+            .listRowBackground(Color.clear)
+        }
+    }
+
     private var signedOutState: some View {
         VStack(spacing: 18) {
             PremiumCard(padding: 22) {
@@ -90,10 +127,21 @@ struct HistoryView: View {
 
     private var filteredRecords: [ScanRecord] {
         let records = store.currentScanHistory
-        guard !searchText.isEmpty else { return records }
-        return records.filter { record in
+        var result = records
+
+        if showFavouritesOnly {
+            result = result.filter { record in
+                store.isFavourite(barcode: record.productBarcode)
+            }
+        }
+
+        guard !searchText.isEmpty else { return result }
+        return result.filter { record in
             guard let product = store.product(for: record.productBarcode) else { return false }
-            return store.localized(product.nameKey).localizedCaseInsensitiveContains(searchText)
+            let localizedName = store.localized(product.nameKey)
+            // For manual products the nameKey IS the name (not a localization key)
+            let displayName = localizedName == product.nameKey ? product.nameKey : localizedName
+            return displayName.localizedCaseInsensitiveContains(searchText)
         }
     }
 
@@ -103,7 +151,7 @@ struct HistoryView: View {
             let grouped = Dictionary(grouping: filteredRecords) { Calendar.current.startOfDay(for: $0.scannedAt) }
             return grouped.keys.sorted(by: >).map { date in
                 HistorySection(
-                    title: date.formatted(.dateTime.weekday(.wide).day().month()),
+                    title: date.formatted(.dateTime.weekday(.wide).day().month().locale(store.language.locale)),
                     records: grouped[date]?.sorted { $0.scannedAt > $1.scannedAt } ?? []
                 )
             }
@@ -118,17 +166,23 @@ struct HistoryView: View {
             }
         case .name:
             let sorted = filteredRecords.sorted {
-                let left = store.localized(store.product(for: $0.productBarcode)?.nameKey ?? "")
-                let right = store.localized(store.product(for: $1.productBarcode)?.nameKey ?? "")
+                let left = displayName(for: $0)
+                let right = displayName(for: $1)
                 return left < right
             }
             let grouped = Dictionary(grouping: sorted) { record in
-                String(store.localized(store.product(for: record.productBarcode)?.nameKey ?? "").prefix(1)).uppercased()
+                String(displayName(for: record).prefix(1)).uppercased()
             }
             return grouped.keys.sorted().map { key in
                 HistorySection(title: key, records: grouped[key] ?? [])
             }
         }
+    }
+
+    private func displayName(for record: ScanRecord) -> String {
+        guard let product = store.product(for: record.productBarcode) else { return "" }
+        let localized = store.localized(product.nameKey)
+        return localized == product.nameKey ? product.nameKey : localized
     }
 }
 

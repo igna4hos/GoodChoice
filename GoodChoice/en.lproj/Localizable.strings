@@ -327,3 +327,110 @@
 "highlight.colorProtection" = "Color protection";
 "highlight.hypoallergenicLaundry" = "Lower-irritation laundry profile";
 "highlight.quickDissolve" = "Quick-dissolve capsule shell";
+
+// MARK: - History additions
+"history.empty.search" = "Nothing found";
+"history.favourites.add" = "Favourite";
+"history.favourites.remove" = "Unfavourite";
+"history.filter.favourites" = "Favourites";
+
+// MARK: - Scan additions
+"scan.mode.barcode" = "Barcode";
+"scan.mode.qr" = "QR Code";
+"scan.qr.caption" = "QR code placement area";
+"scan.qr.cart.title" = "Purchase summary";
+"scan.qr.cart.items" = "%d items";
+"scan.qr.cart.add" = "Add all to history";
+"scan.qr.cart.close" = "Close";
+"scan.manual.title" = "Manual entry";
+"scan.manual.placeholder" = "Product or service name";
+"scan.manual.add" = "Add";
+"scan.manual.cancel" = "Cancel";
+"scan.manual.hint" = "Enter any product or service: scooter rental, VkusVill delivery, Yandex Lavka order";
+
+// MARK: - QR cart names
+"qr.cart.vkusvill" = "VkusVill order";
+"qr.cart.lavka" = "Yandex Lavka delivery";
+"qr.cart.sports" = "Sports shop";
+"qr.cart.family" = "Family weekend cart";
+
+// MARK: - Analytics additions
+"analytics.insight.category.empty" = "Scan more products to see your top category.";
+"analytics.insight.tips.title" = "Recipe tips";
+"analytics.insight.tips.message" = "Premium: get a personalized recipe from your purchases.";
+"analytics.aiverdict.title" = "AI Verdict";
+"analytics.aiverdict.stats.title" = "Your purchase stats";
+"analytics.aiverdict.others.title" = "What others buy";
+"analytics.aiverdict.health.title" = "Health impact";
+"analytics.aiverdict.health.message" = "Based on %d low-rated products in your history.";
+"analytics.aiverdict.others.message" = "Users with a similar profile also frequently buy: %@.";
+"analytics.aiverdict.lowrated.label" = "Low-rated products: %d";
+"analytics.aiverdict.highrated.label" = "High-rated products: %d";
+"analytics.aiverdict.avgScore.label" = "Average score: %d";
+"analytics.popup.risky.title" = "High-risk products";
+"analytics.popup.risky.empty" = "No high-risk products in this period.";
+"analytics.popup.healthy.title" = "Healthy picks";
+"analytics.popup.healthy.empty" = "No high-rated products found in this period.";
+
+// MARK: - Tips screen
+"tips.title" = "Recipe tips";
+"tips.recipe.title" = "From your purchases";
+"tips.ingredients.have" = "Ingredients you have";
+"tips.ingredients.buy" = "Extra to buy";
+"tips.stoplist.skip" = "Matches your stop-list — skipped";
+"tips.video.title" = "Watch the recipe";
+
+// MARK: - Manual product
+"product.manual.description" = "Manually added product.";
+
+// MARK: - New products (food)
+"product.snack.lays.name" = "Lay's Classic Chips";
+"product.snack.lays.description" = "Classic potato chips with salt, palm oil, and a higher calorie load.";
+"product.snack.milka.name" = "Milka Milk Chocolate";
+"product.snack.milka.description" = "Milk chocolate bar with added sugar, lactose, and cocoa.";
+"product.dairy.biomax.name" = "Biomax Kefir 1%";
+"product.dairy.biomax.description" = "Low-fat kefir with live cultures and a clean simple composition.";
+"product.dairy.prostokvashino.name" = "Prostokvashino Sour Cream";
+"product.dairy.prostokvashino.description" = "Classic sour cream with a traditional composition and moderate fat.";
+"product.bread.donskoy.name" = "Donskoy Rye Bread";
+"product.bread.donskoy.description" = "Whole-grain rye bread with a simple composition and lower sugar.";
+"product.snack.pringles.name" = "Pringles Original";
+"product.snack.pringles.description" = "Stacked chips with palm oil, wheat flour, and a processed snack profile.";
+"product.snack.twix.name" = "Twix Bar";
+"product.snack.twix.description" = "Caramel and biscuit bar with high sugar, palm oil, and lactose.";
+"product.snack.kinder.name" = "Kinder Surprise";
+"product.snack.kinder.description" = "Chocolate egg with milk filling, high sugar, and added cocoa.";
+
+// MARK: - New products (cosmetics)
+"product.lotion.garnier.name" = "Garnier Body Lotion";
+"product.lotion.garnier.description" = "Daily body lotion with fragrance and dimethicone for smooth skin feel.";
+"product.toothpaste.colgate.name" = "Colgate Total Toothpaste";
+"product.toothpaste.colgate.description" = "Complete care toothpaste with fluoride, sulfates, and fragrance.";
+"product.deodorant.rexona.name" = "Rexona Sport Deodorant";
+"product.deodorant.rexona.description" = "Sport antiperspirant with alcohol and synthetic fragrance.";
+"product.bodywash.nivea.name" = "Nivea Sensitive Shower Gel";
+"product.bodywash.nivea.description" = "Sensitive shower gel with panthenol and mild fragrance.";
+
+// MARK: - New products (household)
+"product.dishsoap.fairy.name" = "Fairy Platinum Dish Soap";
+"product.dishsoap.fairy.description" = "Powerful dish soap with sulfates, colorants, and fragrance.";
+"product.cleaner.mrproper.name" = "Mr. Proper Universal";
+"product.cleaner.mrproper.description" = "Multi-surface cleaner with strong fragrance and colorants.";
+"product.cleaner.frosch.name" = "Frosch Eco Cleaner";
+"product.cleaner.frosch.description" = "Eco-certified cleaner with essential oils and a cleaner formula.";
+
+// MARK: - New care details
+"detail.lotion.body.type" = "Body lotion";
+"detail.lotion.garnier.purpose" = "Everyday moisturizing for normal to dry skin.";
+"detail.toothpaste.type" = "Toothpaste";
+"detail.toothpaste.colgate.purpose" = "Complete cavity protection and whitening.";
+"detail.deodorant.type" = "Antiperspirant deodorant";
+"detail.deodorant.rexona.purpose" = "48-hour sweat and odor protection for sport use.";
+"detail.bodywash.type" = "Shower gel";
+"detail.bodywash.nivea.purpose" = "Gentle cleansing for sensitive skin with moisturizing effect.";
+"detail.dishsoap.type" = "Dish soap";
+"detail.dishsoap.fairy.purpose" = "Cuts through tough grease and food residue on dishes.";
+"detail.cleaner.type" = "Surface cleaner";
+"detail.cleaner.mrproper.purpose" = "All-purpose cleaning for kitchen, bathroom, and floors.";
+"detail.cleaner.eco.type" = "Eco surface cleaner";
+"detail.cleaner.frosch.purpose" = "Plant-based formula for gentle yet effective everyday cleaning.";

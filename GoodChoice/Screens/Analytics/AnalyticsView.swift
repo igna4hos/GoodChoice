@@ -7,30 +7,38 @@ struct AnalyticsView: View {
     @State private var selectedPeriod: AnalyticsPeriod = .week
     @State private var selectedCategory: ProductCategory?
     @State private var showingPaywall = false
+    @State private var showingRiskyPopup = false
+    @State private var showingHealthyPopup = false
+    @State private var showingAIVerdict = false
+    @State private var showingTips = false
 
     var report: AnalyticsReport {
         store.analyticsReport(period: selectedPeriod, category: selectedCategory)
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 20) {
-                if store.isSignedIn {
-                    header
-                    summaryCards
-                    if selectedCategory == nil {
-                        pieChartCard
+        ScrollViewReader { proxy in
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 20) {
+                    if store.isSignedIn {
+                        header
+                        summaryCards
+                        if selectedCategory == nil {
+                            pieChartCard
+                                .id("pieChart")
+                        }
+                        trendCard
+                            .id("trendChart")
+                        categoryCard
+                        insightGrid(proxy: proxy)
+                        topProductsCard
+                    } else {
+                        signedOutState
                     }
-                    trendCard
-                    categoryCard
-                    insightGrid
-                    topProductsCard
-                } else {
-                    signedOutState
                 }
+                .padding(20)
+                .padding(.bottom, 24)
             }
-            .padding(20)
-            .padding(.bottom, 24)
         }
         .background(AppTheme.background.ignoresSafeArea())
         .navigationTitle(Text("analytics.title"))
@@ -47,10 +55,124 @@ struct AnalyticsView: View {
             }
         }
         .sheet(isPresented: $showingPaywall) {
-            PaywallView()
+            PaywallView().environmentObject(store)
+        }
+        .sheet(isPresented: $showingRiskyPopup) {
+            ProductsPopupView(
+                titleKey: "analytics.popup.risky.title",
+                emptyKey: "analytics.popup.risky.empty",
+                products: riskyProducts
+            )
+            .environmentObject(store)
+        }
+        .sheet(isPresented: $showingHealthyPopup) {
+            ProductsPopupView(
+                titleKey: "analytics.popup.healthy.title",
+                emptyKey: "analytics.popup.healthy.empty",
+                products: healthyProducts
+            )
+            .environmentObject(store)
+        }
+        .navigationDestination(isPresented: $showingAIVerdict) {
+            AIVerdictView(report: report)
+                .environmentObject(store)
+        }
+        .navigationDestination(isPresented: $showingTips) {
+            TipsView()
                 .environmentObject(store)
         }
     }
+
+    // MARK: - Insight card grid (3 rows × 2)
+
+    private func insightGrid(proxy: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("analytics.insights.title")
+                .font(.headline)
+                .padding(.horizontal, 2)
+
+            let rows: [[AnalyticsInsightType]] = [
+                [.trend, .mainCategory],
+                [.riskControl, .healthyBalance],
+                [.aiVerdict, .tips]
+            ]
+
+            ForEach(rows, id: \.self) { row in
+                HStack(spacing: 14) {
+                    ForEach(row, id: \.self) { type in
+                        if let insight = report.insights.first(where: { $0.type == type }) {
+                            let locked = insight.isPremiumOnly && store.currentTier == .free
+                            insightCard(insight: insight, locked: locked, type: type, proxy: proxy)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func insightCard(
+        insight: AnalyticsInsight,
+        locked: Bool,
+        type: AnalyticsInsightType,
+        proxy: ScrollViewProxy
+    ) -> some View {
+        Button {
+            handleInsightTap(type: type, locked: locked, proxy: proxy)
+        } label: {
+            InsightCardView(insight: insight, locked: locked)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func handleInsightTap(type: AnalyticsInsightType, locked: Bool, proxy: ScrollViewProxy) {
+        switch type {
+        case .trend:
+            withAnimation { proxy.scrollTo("trendChart", anchor: .top) }
+        case .mainCategory:
+            if selectedCategory == nil {
+                withAnimation { proxy.scrollTo("pieChart", anchor: .top) }
+            }
+        case .riskControl:
+            showingRiskyPopup = true
+        case .healthyBalance:
+            showingHealthyPopup = true
+        case .aiVerdict:
+            if locked {
+                showingPaywall = true
+            } else {
+                showingAIVerdict = true
+            }
+        case .tips:
+            if locked {
+                showingPaywall = true
+            } else {
+                showingTips = true
+            }
+        }
+    }
+
+    // MARK: - Popup data
+
+    private var riskyProducts: [Product] {
+        store.currentScanHistory.compactMap { record -> Product? in
+            guard let product = store.product(for: record.productBarcode) else { return nil }
+            let score = store.evaluation(for: product).personalizedScore
+            return score < 45 ? product : nil
+        }
+    }
+
+    private var healthyProducts: [Product] {
+        store.currentScanHistory.compactMap { record -> Product? in
+            guard let product = store.product(for: record.productBarcode) else { return nil }
+            let score = store.evaluation(for: product).personalizedScore
+            return score >= 75 ? product : nil
+        }
+    }
+
+    // MARK: - Subviews
 
     private var header: some View {
         VStack(spacing: 16) {
@@ -84,7 +206,6 @@ struct AnalyticsView: View {
                 detail: store.localized("analytics.card.average.detail"),
                 tint: AppTheme.green
             )
-
             summaryCard(
                 title: store.localized("analytics.card.risky"),
                 value: "\(report.riskyCount)",
@@ -97,13 +218,10 @@ struct AnalyticsView: View {
     private var pieChartCard: some View {
         PremiumCard(padding: 20) {
             VStack(alignment: .leading, spacing: 18) {
-                Text("analytics.pie.title")
-                    .font(.headline)
+                Text("analytics.pie.title").font(.headline)
 
                 if report.categoryAnalytics.isEmpty {
-                    Text("analytics.empty")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Text("analytics.empty").font(.subheadline).foregroundStyle(.secondary)
                 } else {
                     Chart(report.categoryAnalytics) { item in
                         SectorMark(
@@ -118,15 +236,11 @@ struct AnalyticsView: View {
                     VStack(spacing: 10) {
                         ForEach(report.categoryAnalytics) { item in
                             HStack {
-                                Circle()
-                                    .fill(color(for: item.category))
-                                    .frame(width: 10, height: 10)
-                                Text(store.localized(item.category.titleKey))
-                                    .font(.subheadline)
+                                Circle().fill(color(for: item.category)).frame(width: 10, height: 10)
+                                Text(store.localized(item.category.titleKey)).font(.subheadline)
                                 Spacer()
                                 Text(store.localized("analytics.category.count", item.scanCount))
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.secondary)
+                                    .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                             }
                         }
                     }
@@ -138,34 +252,21 @@ struct AnalyticsView: View {
     private var trendCard: some View {
         PremiumCard(padding: 20) {
             VStack(alignment: .leading, spacing: 18) {
-                Text("analytics.chart.title")
-                    .font(.headline)
+                Text("analytics.chart.title").font(.headline)
 
                 if report.trend.isEmpty {
-                    Text("analytics.empty")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Text("analytics.empty").font(.subheadline).foregroundStyle(.secondary)
                 } else {
                     Chart(report.trend) { point in
-                        LineMark(
-                            x: .value("Date", point.date),
-                            y: .value("Score", point.averageScore)
-                        )
-                        .foregroundStyle(AppTheme.green)
-                        .interpolationMethod(.catmullRom)
-
-                        AreaMark(
-                            x: .value("Date", point.date),
-                            y: .value("Score", point.averageScore)
-                        )
-                        .foregroundStyle(
-                            LinearGradient(
+                        LineMark(x: .value("Date", point.date), y: .value("Score", point.averageScore))
+                            .foregroundStyle(AppTheme.green)
+                            .interpolationMethod(.catmullRom)
+                        AreaMark(x: .value("Date", point.date), y: .value("Score", point.averageScore))
+                            .foregroundStyle(LinearGradient(
                                 colors: [AppTheme.green.opacity(0.18), .clear],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                        .interpolationMethod(.catmullRom)
+                                startPoint: .top, endPoint: .bottom
+                            ))
+                            .interpolationMethod(.catmullRom)
                     }
                     .frame(height: 200)
                     .chartYScale(domain: 0...100)
@@ -181,24 +282,18 @@ struct AnalyticsView: View {
     private var categoryCard: some View {
         PremiumCard(padding: 20) {
             VStack(alignment: .leading, spacing: 18) {
-                Text("analytics.category.title")
-                    .font(.headline)
+                Text("analytics.category.title").font(.headline)
 
                 ForEach(report.categoryAnalytics) { item in
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text(store.localized(item.category.titleKey))
-                                .font(.subheadline.weight(.semibold))
+                            Text(store.localized(item.category.titleKey)).font(.subheadline.weight(.semibold))
                             Spacer()
-                            Text("\(Int(item.averageScore))")
-                                .font(.subheadline.bold())
-                                .foregroundStyle(AppTheme.green)
+                            Text("\(Int(item.averageScore))").font(.subheadline.bold()).foregroundStyle(AppTheme.green)
                         }
-
                         GeometryReader { geometry in
                             ZStack(alignment: .leading) {
-                                Capsule(style: .continuous)
-                                    .fill(Color.black.opacity(0.06))
+                                Capsule(style: .continuous).fill(Color.black.opacity(0.06))
                                 Capsule(style: .continuous)
                                     .fill(AppTheme.premiumGradient)
                                     .frame(width: geometry.size.width * CGFloat(item.averageScore / 100.0))
@@ -211,49 +306,21 @@ struct AnalyticsView: View {
         }
     }
 
-    private var insightGrid: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("analytics.insights.title")
-                .font(.headline)
-                .padding(.horizontal, 2)
-
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                ForEach(report.insights) { insight in
-                    let locked = insight.isPremiumOnly && store.currentTier == .free
-                    Button {
-                        if locked {
-                            showingPaywall = true
-                        }
-                    } label: {
-                        InsightCardView(insight: insight, locked: locked)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-    }
-
     private var topProductsCard: some View {
         PremiumCard(padding: 20) {
             VStack(alignment: .leading, spacing: 16) {
-                Text("analytics.products.title")
-                    .font(.headline)
+                Text("analytics.products.title").font(.headline)
 
                 ForEach(report.frequentProducts) { item in
                     HStack(spacing: 12) {
                         ProductImageView(imageName: item.product.imageName, width: 48, height: 48, cornerRadius: 14)
-
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(store.localized(item.product.nameKey))
-                                .font(.subheadline.weight(.semibold))
-                            Text(store.localized(item.product.category.titleKey))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            Text(store.localized(item.product.nameKey)).font(.subheadline.weight(.semibold))
+                            Text(store.localized(item.product.category.titleKey)).font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Text(store.localized("analytics.products.count", item.count))
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(AppTheme.orange)
+                            .font(.caption.weight(.semibold)).foregroundStyle(AppTheme.orange)
                     }
                 }
             }
@@ -263,11 +330,8 @@ struct AnalyticsView: View {
     private var signedOutState: some View {
         PremiumCard(padding: 22) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("analytics.signedOut.title")
-                    .font(.headline)
-                Text("analytics.signedOut.message")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Text("analytics.signedOut.title").font(.headline)
+                Text("analytics.signedOut.message").font(.subheadline).foregroundStyle(.secondary)
             }
         }
     }
@@ -291,15 +355,9 @@ struct AnalyticsView: View {
     private func summaryCard(title: String, value: String, detail: String, tint: Color) -> some View {
         PremiumCard(padding: 18) {
             VStack(alignment: .leading, spacing: 10) {
-                Text(title)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(value)
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .foregroundStyle(tint)
-                Text(detail)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text(title).font(.subheadline).foregroundStyle(.secondary)
+                Text(value).font(.system(size: 34, weight: .bold, design: .rounded)).foregroundStyle(tint)
+                Text(detail).font(.caption).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -313,3 +371,5 @@ struct AnalyticsView: View {
         }
     }
 }
+
+extension AnalyticsInsightType: Hashable {}

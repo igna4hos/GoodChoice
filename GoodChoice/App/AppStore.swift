@@ -159,15 +159,56 @@ final class AppStore: ObservableObject {
     }
 
     func scanProduct(_ product: Product) -> ProductEvaluation {
+        addToHistory(product)
+        return evaluation(for: product)
+    }
+
+    func addToHistory(_ product: Product) {
         updateCurrentProfile { profile in
             profile.scanHistory.insert(ScanRecord(productBarcode: product.barcode, scannedAt: .now), at: 0)
         }
-        return evaluation(for: product)
+    }
+
+    func addCartToHistory(_ barcodes: [String]) {
+        let now = Date.now
+        updateCurrentProfile { profile in
+            for (index, barcode) in barcodes.enumerated() {
+                let offset = TimeInterval(-index)
+                profile.scanHistory.insert(
+                    ScanRecord(productBarcode: barcode, scannedAt: now.addingTimeInterval(offset)),
+                    at: index
+                )
+            }
+        }
+    }
+
+    func addManualProduct(name: String) -> Product {
+        let product = productService.makeManualProduct(name: name)
+        addToHistory(product)
+        return product
     }
 
     func nextMockScanProduct() -> Product {
         let historyCount = currentProfile?.scanHistory.count ?? 0
         return productService.mockScanProduct(index: historyCount)
+    }
+
+    func isFavourite(barcode: String) -> Bool {
+        currentProfile?.favouriteProductBarcodes.contains(barcode) ?? false
+    }
+
+    func toggleFavourite(barcode: String) {
+        updateCurrentProfile { profile in
+            if profile.favouriteProductBarcodes.contains(barcode) {
+                profile.favouriteProductBarcodes.remove(barcode)
+            } else {
+                profile.favouriteProductBarcodes.insert(barcode)
+            }
+        }
+    }
+
+    func qrCarts() -> [QRCart] {
+        productService.qrCarts
     }
 
     func deleteHistoryRecord(_ recordID: UUID) {

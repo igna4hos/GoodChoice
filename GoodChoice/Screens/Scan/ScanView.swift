@@ -9,12 +9,16 @@ struct ScanView: View {
 
     @State private var flashlightOn = false
     @State private var selectedEvaluation: ProductEvaluation?
+    @State private var pendingProduct: Product?
     @State private var scanTask: Task<Void, Never>?
     @State private var scanPhase: ScanPhase = .idle
     @State private var scanLineProgress: CGFloat = 0
+    @State private var scanMode: ScanMode = .barcode
+    @State private var selectedCart: QRCart?
+    @State private var showingManualEntry = false
 
     private var targets: [Product] {
-        store.products.filter { $0.kind == .flakes }
+        store.products.filter { $0.kind != .manual }
     }
 
     private var previewProduct: Product? {
@@ -38,16 +42,46 @@ struct ScanView: View {
         .sheet(item: $selectedEvaluation) { evaluation in
             ProductEvaluationSheet(
                 evaluation: evaluation,
-                onClose: { selectedEvaluation = nil },
+                onClose: {
+                    // Bug fix #6: close without saving to history
+                    pendingProduct = nil
+                    selectedEvaluation = nil
+                },
                 onContinueScanning: {
+                    if let product = pendingProduct {
+                        store.addToHistory(product)
+                    }
+                    pendingProduct = nil
                     selectedEvaluation = nil
                     startScanning()
                 },
                 onShowHistory: {
+                    if let product = pendingProduct {
+                        store.addToHistory(product)
+                    }
+                    pendingProduct = nil
                     selectedEvaluation = nil
                     store.selectedTab = .history
                 }
             )
+            .environmentObject(store)
+        }
+        .sheet(item: $selectedCart) { cart in
+            QRCartSheet(cart: cart) {
+                selectedCart = nil
+            }
+            .environmentObject(store)
+        }
+        .sheet(isPresented: $showingManualEntry) {
+            ManualProductEntryView { name in
+                let product = store.addManualProduct(name: name)
+                let evaluation = store.evaluation(for: product)
+                showingManualEntry = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    pendingProduct = nil // manual is already saved by addManualProduct
+                    selectedEvaluation = evaluation
+                }
+            }
             .environmentObject(store)
         }
         .onAppear {
@@ -123,6 +157,8 @@ struct ScanView: View {
         GeometryReader { geometry in
             VStack(spacing: 0) {
                 topOverlay
+                modePicker
+                    .padding(.top, 12)
                 Spacer(minLength: 24)
                 scanFrame(width: min(geometry.size.width - 64, 306))
                 Spacer()
@@ -136,7 +172,21 @@ struct ScanView: View {
 
     private var topOverlay: some View {
         HStack {
+            Button {
+                showingManualEntry = true
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 54, height: 54)
+                    .background(Circle().fill(.ultraThinMaterial))
+                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 1))
+                    .shadow(color: Color.black.opacity(0.14), radius: 16, x: 0, y: 10)
+            }
+            .buttonStyle(.plain)
+
             Spacer()
+
             Button {
                 toggleFlashlight()
             } label: {
@@ -144,14 +194,8 @@ struct ScanView: View {
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(flashlightOn ? AppTheme.orange : .white)
                     .frame(width: 54, height: 54)
-                    .background(
-                        Circle()
-                            .fill(.ultraThinMaterial)
-                    )
-                    .overlay(
-                        Circle()
-                            .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
-                    )
+                    .background(Circle().fill(.ultraThinMaterial))
+                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 1))
                     .shadow(color: Color.black.opacity(0.14), radius: 16, x: 0, y: 10)
             }
             .buttonStyle(.plain)
@@ -160,48 +204,60 @@ struct ScanView: View {
         .padding(.top, 4)
     }
 
+    private var modePicker: some View {
+        Picker("", selection: $scanMode) {
+            Text(LocalizedStringKey("scan.mode.barcode")).tag(ScanMode.barcode)
+            Text(LocalizedStringKey("scan.mode.qr")).tag(ScanMode.qr)
+        }
+        .pickerStyle(.segmented)
+        .onChange(of: scanMode) { _, _ in
+            scanTask?.cancel()
+            scanPhase = .idle
+            scanLineProgress = 0
+            startScanning()
+        }
+    }
+
     private func scanFrame(width: CGFloat) -> some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 30, style: .continuous)
+        let isQR = scanMode == .qr
+        let frameHeight: CGFloat = isQR ? width : 212
+        let cornerRadius: CGFloat = isQR ? 28 : 30
+        let innerCornerRadius: CGFloat = isQR ? 18 : 22
+
+        return ZStack {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(Color.black.opacity(0.14))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 30, style: .continuous)
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                         .stroke(Color.white.opacity(0.08), lineWidth: 1)
                 )
-                .frame(width: width, height: 212)
+                .frame(width: width, height: frameHeight)
 
             ScannerCornerMarks(color: scanAccentColor)
-                .frame(width: width, height: 212)
+                .frame(width: width, height: frameHeight)
 
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(scanAccentColor.opacity(0.96), style: StrokeStyle(lineWidth: 2, dash: [12, 8]))
-                .frame(width: width - 44, height: 154)
+            RoundedRectangle(cornerRadius: innerCornerRadius, style: .continuous)
+                .stroke(scanAccentColor.opacity(0.96), style: StrokeStyle(lineWidth: 2, dash: isQR ? [] : [12, 8]))
+                .frame(width: isQR ? width - 44 : width - 44, height: isQR ? frameHeight - 44 : 154)
 
             GeometryReader { geometry in
                 let lineOffset = -geometry.size.height / 2 + 40 + (geometry.size.height - 80) * scanLineProgress
-
                 Rectangle()
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.clear, scanAccentColor, Color.clear],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
+                    .fill(LinearGradient(colors: [.clear, scanAccentColor, .clear], startPoint: .leading, endPoint: .trailing))
                     .frame(height: 4)
                     .shadow(color: scanAccentColor.opacity(0.38), radius: 16, x: 0, y: 6)
                     .opacity(scanPhase == .idle ? 0 : 1)
                     .offset(y: lineOffset)
                     .animation(.easeInOut(duration: 0.15), value: scanPhase)
             }
-            .frame(width: width - 44, height: 154)
+            .frame(width: width - 44, height: isQR ? frameHeight - 44 : 154)
             .clipped()
 
             VStack(spacing: 10) {
-                Image(systemName: "barcode.viewfinder")
+                Image(systemName: isQR ? "qrcode.viewfinder" : "barcode.viewfinder")
                     .font(.system(size: 38, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.92))
-                Text("scan.align.caption")
+                Text(isQR ? LocalizedStringKey("scan.qr.caption") : LocalizedStringKey("scan.align.caption"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.76))
             }
@@ -230,20 +286,14 @@ struct ScanView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
         .background(.ultraThinMaterial, in: Capsule(style: .continuous))
-        .overlay(
-            Capsule(style: .continuous)
-                .stroke(Color.white.opacity(0.16), lineWidth: 1)
-        )
+        .overlay(Capsule(style: .continuous).stroke(Color.white.opacity(0.16), lineWidth: 1))
     }
 
     private var scanAccentColor: Color {
         switch scanPhase {
-        case .idle:
-            return AppTheme.orange
-        case .scanning:
-            return AppTheme.orange
-        case .found:
-            return AppTheme.green
+        case .idle: return scanMode == .qr ? AppTheme.green : AppTheme.orange
+        case .scanning: return scanMode == .qr ? AppTheme.green : AppTheme.orange
+        case .found: return AppTheme.green
         }
     }
 
@@ -287,7 +337,6 @@ struct ScanView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
-
                     Button {
                         openSettings()
                     } label: {
@@ -309,21 +358,17 @@ struct ScanView: View {
             stopScanning(resetResult: true)
             return
         }
-
         guard scenePhase == .active else {
             stopScanning(resetResult: false)
             return
         }
-
         await cameraPermission.requestAccessIfNeeded()
         guard cameraPermission.status == .granted else {
             stopScanning(resetResult: true)
             return
         }
-
         cameraSession.start()
-
-        guard selectedEvaluation == nil else { return }
+        guard selectedEvaluation == nil, selectedCart == nil else { return }
         startScanning()
     }
 
@@ -342,9 +387,7 @@ struct ScanView: View {
             await MainActor.run {
                 scanPhase = .scanning
                 scanLineProgress = 0
-                withAnimation(.easeInOut(duration: 0.95)) {
-                    scanLineProgress = 1
-                }
+                withAnimation(.easeInOut(duration: 0.95)) { scanLineProgress = 1 }
             }
 
             try? await Task.sleep(for: .milliseconds(1050))
@@ -361,19 +404,39 @@ struct ScanView: View {
             guard !Task.isCancelled else { return }
 
             await MainActor.run {
-                triggerManualScan()
+                if scanMode == .qr {
+                    triggerQRScan()
+                } else {
+                    triggerBarcodeScan()
+                }
             }
         }
     }
 
-    private func triggerManualScan(_ forcedProduct: Product? = nil) {
+    private func triggerBarcodeScan(_ forcedProduct: Product? = nil) {
         scanTask?.cancel()
         guard store.isSignedIn else {
             store.selectedTab = .profile
             return
         }
         let product = forcedProduct ?? store.nextMockScanProduct()
-        selectedEvaluation = store.scanProduct(product)
+        // Feature 6 fix: evaluate without saving; save happens on explicit action
+        pendingProduct = product
+        selectedEvaluation = store.evaluation(for: product)
+        scanPhase = .idle
+        scanLineProgress = 0
+    }
+
+    private func triggerQRScan() {
+        scanTask?.cancel()
+        guard store.isSignedIn else {
+            store.selectedTab = .profile
+            return
+        }
+        let carts = store.qrCarts()
+        let historyCount = store.currentScanHistory.count
+        let cart = carts[historyCount % carts.count]
+        selectedCart = cart
         scanPhase = .idle
         scanLineProgress = 0
     }
@@ -390,11 +453,17 @@ struct ScanView: View {
         cameraSession.stop()
         if resetResult {
             selectedEvaluation = nil
+            selectedCart = nil
+            pendingProduct = nil
         }
     }
 
     private var isAutoScanActive: Bool {
-        cameraPermission.status == .granted && store.selectedTab == .scan && scenePhase == .active && selectedEvaluation == nil
+        cameraPermission.status == .granted
+            && store.selectedTab == .scan
+            && scenePhase == .active
+            && selectedEvaluation == nil
+            && selectedCart == nil
     }
 
     private func toggleFlashlight() {
@@ -409,9 +478,11 @@ struct ScanView: View {
 }
 
 private enum ScanPhase {
-    case idle
-    case scanning
-    case found
+    case idle, scanning, found
+}
+
+enum ScanMode {
+    case barcode, qr
 }
 
 private struct ScannerCornerMarks: View {

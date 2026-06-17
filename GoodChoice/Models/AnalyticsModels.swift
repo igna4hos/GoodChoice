@@ -37,8 +37,18 @@ struct FrequentProduct: Identifiable {
     let averageScore: Double
 }
 
+enum AnalyticsInsightType {
+    case trend
+    case mainCategory
+    case riskControl
+    case healthyBalance
+    case aiVerdict
+    case tips
+}
+
 struct AnalyticsInsight: Identifiable {
     let id = UUID()
+    let type: AnalyticsInsightType
     let icon: String
     let tint: AnalyticsInsightTint
     let title: String

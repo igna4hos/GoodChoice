@@ -19,7 +19,6 @@ struct InsightCardView: View {
                     Image(systemName: locked ? "lock.fill" : insight.icon)
                         .foregroundStyle(tint)
                         .font(.system(size: 18, weight: .semibold))
-
                     Spacer()
                 }
 
@@ -28,7 +27,10 @@ struct InsightCardView: View {
                 Text(insight.message)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+
+                Spacer(minLength: 0)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .opacity(locked ? 0.55 : 1.0)
         }
     }

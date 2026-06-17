@@ -151,55 +151,62 @@ final class MockAnalyticsService {
         scoreDelta: Int,
         localization: @escaping (String, CVarArg...) -> String
     ) -> [AnalyticsInsight] {
-        var items: [AnalyticsInsight] = [
-            AnalyticsInsight(
-                icon: "arrow.up.right.circle.fill",
-                tint: scoreDelta >= 0 ? .green : .red,
-                title: localization("analytics.insight.score.title"),
-                message: localization(scoreDelta >= 0 ? "analytics.insight.score.up" : "analytics.insight.score.down", abs(scoreDelta)),
-                isPremiumOnly: false
-            ),
-            AnalyticsInsight(
-                icon: riskyCount == 0 ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
-                tint: riskyCount == 0 ? .green : .orange,
-                title: localization("analytics.insight.risk.title"),
-                message: localization(riskyCount == 0 ? "analytics.insight.risk.none" : "analytics.insight.risk.some", riskyCount),
-                isPremiumOnly: false
-            )
-        ]
-
-        if let topCategory {
-            items.append(
-                AnalyticsInsight(
-                    icon: "chart.pie.fill",
-                    tint: .orange,
-                    title: localization("analytics.insight.category.title"),
-                    message: localization("analytics.insight.category.message", localization(topCategory.titleKey)),
-                    isPremiumOnly: false
-                )
-            )
-        }
-
-        items.append(
-            AnalyticsInsight(
-                icon: "sparkles",
-                tint: .orange,
-                title: localization("analytics.insight.premium.title"),
-                message: localization("analytics.insight.premium.message", averageScore),
-                isPremiumOnly: true
-            )
+        let trend = AnalyticsInsight(
+            type: .trend,
+            icon: "arrow.up.right.circle.fill",
+            tint: scoreDelta >= 0 ? .green : .red,
+            title: localization("analytics.insight.score.title"),
+            message: localization(scoreDelta >= 0 ? "analytics.insight.score.up" : "analytics.insight.score.down", abs(scoreDelta)),
+            isPremiumOnly: false
         )
 
-        items.append(
-            AnalyticsInsight(
-                icon: healthyCount >= max(1, riskyCount) ? "leaf.fill" : "scope",
-                tint: healthyCount >= max(1, riskyCount) ? .green : .orange,
-                title: localization("analytics.insight.balance.title"),
-                message: localization("analytics.insight.balance.message", healthyCount),
-                isPremiumOnly: false
-            )
+        let mainCategory = AnalyticsInsight(
+            type: .mainCategory,
+            icon: "chart.pie.fill",
+            tint: .orange,
+            title: localization("analytics.insight.category.title"),
+            message: topCategory != nil
+                ? localization("analytics.insight.category.message", localization(topCategory!.titleKey))
+                : localization("analytics.insight.category.empty"),
+            isPremiumOnly: false
         )
 
-        return items
+        let riskControl = AnalyticsInsight(
+            type: .riskControl,
+            icon: riskyCount == 0 ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
+            tint: riskyCount == 0 ? .green : .orange,
+            title: localization("analytics.insight.risk.title"),
+            message: localization(riskyCount == 0 ? "analytics.insight.risk.none" : "analytics.insight.risk.some", riskyCount),
+            isPremiumOnly: false
+        )
+
+        let healthyBalance = AnalyticsInsight(
+            type: .healthyBalance,
+            icon: healthyCount >= max(1, riskyCount) ? "leaf.fill" : "scope",
+            tint: healthyCount >= max(1, riskyCount) ? .green : .orange,
+            title: localization("analytics.insight.balance.title"),
+            message: localization("analytics.insight.balance.message", healthyCount),
+            isPremiumOnly: false
+        )
+
+        let aiVerdict = AnalyticsInsight(
+            type: .aiVerdict,
+            icon: "sparkles",
+            tint: .orange,
+            title: localization("analytics.insight.premium.title"),
+            message: localization("analytics.insight.premium.message", averageScore),
+            isPremiumOnly: true
+        )
+
+        let tips = AnalyticsInsight(
+            type: .tips,
+            icon: "fork.knife",
+            tint: .green,
+            title: localization("analytics.insight.tips.title"),
+            message: localization("analytics.insight.tips.message"),
+            isPremiumOnly: true
+        )
+
+        return [trend, mainCategory, riskControl, healthyBalance, aiVerdict, tips]
     }
 }

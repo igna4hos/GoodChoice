@@ -327,3 +327,110 @@
 "highlight.colorProtection" = "Защита цвета";
 "highlight.hypoallergenicLaundry" = "Профиль с меньшим риском раздражения";
 "highlight.quickDissolve" = "Быстро растворяющаяся оболочка";
+
+// MARK: - История
+"history.empty.search" = "Ничего не найдено";
+"history.favourites.add" = "В избранное";
+"history.favourites.remove" = "Из избранного";
+"history.filter.favourites" = "Избранное";
+
+// MARK: - Скан
+"scan.mode.barcode" = "Штрихкод";
+"scan.mode.qr" = "QR-код";
+"scan.qr.caption" = "Зона размещения QR-кода";
+"scan.qr.cart.title" = "Сводка покупки";
+"scan.qr.cart.items" = "%d товаров";
+"scan.qr.cart.add" = "Добавить всё в историю";
+"scan.qr.cart.close" = "Закрыть";
+"scan.manual.title" = "Ручной ввод";
+"scan.manual.placeholder" = "Название продукта или услуги";
+"scan.manual.add" = "Добавить";
+"scan.manual.cancel" = "Отмена";
+"scan.manual.hint" = "Введите любой продукт или услугу: аренда самоката, ВкусВилл, Яндекс Лавка";
+
+// MARK: - QR-корзины
+"qr.cart.vkusvill" = "Заказ ВкусВилл";
+"qr.cart.lavka" = "Доставка Яндекс Лавка";
+"qr.cart.sports" = "Спортивный магазин";
+"qr.cart.family" = "Семейная корзина выходного дня";
+
+// MARK: - Аналитика
+"analytics.insight.category.empty" = "Отсканируйте больше товаров, чтобы увидеть главную категорию.";
+"analytics.insight.tips.title" = "Советы по рецептам";
+"analytics.insight.tips.message" = "Премиум: персональный рецепт из ваших покупок.";
+"analytics.aiverdict.title" = "AI-вердикт";
+"analytics.aiverdict.stats.title" = "Статистика покупок";
+"analytics.aiverdict.others.title" = "Что покупают другие";
+"analytics.aiverdict.health.title" = "Влияние на здоровье";
+"analytics.aiverdict.health.message" = "На основе %d товаров с низким баллом в истории.";
+"analytics.aiverdict.others.message" = "Пользователи с похожим профилем также часто покупают: %@.";
+"analytics.aiverdict.lowrated.label" = "Товаров с низким баллом: %d";
+"analytics.aiverdict.highrated.label" = "Товаров с высоким баллом: %d";
+"analytics.aiverdict.avgScore.label" = "Средний балл: %d";
+"analytics.popup.risky.title" = "Рискованные товары";
+"analytics.popup.risky.empty" = "Рискованных товаров в этом периоде нет.";
+"analytics.popup.healthy.title" = "Здоровые выборы";
+"analytics.popup.healthy.empty" = "Товаров с высоким баллом в этом периоде не найдено.";
+
+// MARK: - Экран советов
+"tips.title" = "Советы по рецептам";
+"tips.recipe.title" = "Из ваших покупок";
+"tips.ingredients.have" = "Ингредиенты, которые у вас есть";
+"tips.ingredients.buy" = "Нужно докупить";
+"tips.stoplist.skip" = "Совпадает со стоп-листом — пропущено";
+"tips.video.title" = "Смотреть рецепт";
+
+// MARK: - Ручной продукт
+"product.manual.description" = "Товар добавлен вручную.";
+
+// MARK: - Новые продукты (еда)
+"product.snack.lays.name" = "Lay's Классические чипсы";
+"product.snack.lays.description" = "Классические картофельные чипсы с солью, пальмовым маслом и высокой калорийностью.";
+"product.snack.milka.name" = "Milka Молочный шоколад";
+"product.snack.milka.description" = "Молочный шоколад с добавленным сахаром, лактозой и какао.";
+"product.dairy.biomax.name" = "Биомакс Кефир 1%";
+"product.dairy.biomax.description" = "Нежирный кефир с живыми культурами и простым чистым составом.";
+"product.dairy.prostokvashino.name" = "Простоквашино Сметана";
+"product.dairy.prostokvashino.description" = "Классическая сметана с традиционным составом и умеренной жирностью.";
+"product.bread.donskoy.name" = "Донской Ржаной хлеб";
+"product.bread.donskoy.description" = "Цельнозерновой ржаной хлеб с простым составом и низким сахаром.";
+"product.snack.pringles.name" = "Pringles Original";
+"product.snack.pringles.description" = "Стековые чипсы с пальмовым маслом, пшеничной мукой и переработанным профилем.";
+"product.snack.twix.name" = "Twix батончик";
+"product.snack.twix.description" = "Батончик с карамелью и бисквитом, высоким сахаром, пальмовым маслом и лактозой.";
+"product.snack.kinder.name" = "Kinder Сюрприз";
+"product.snack.kinder.description" = "Шоколадное яйцо с молочной начинкой, высоким сахаром и добавленным какао.";
+
+// MARK: - Новые продукты (косметика)
+"product.lotion.garnier.name" = "Garnier Молочко для тела";
+"product.lotion.garnier.description" = "Ежедневное молочко для тела с отдушкой и диметиконом для мягкости кожи.";
+"product.toothpaste.colgate.name" = "Colgate Total Зубная паста";
+"product.toothpaste.colgate.description" = "Комплексная зубная паста с фтором, сульфатами и ароматизатором.";
+"product.deodorant.rexona.name" = "Rexona Sport Дезодорант";
+"product.deodorant.rexona.description" = "Спортивный антиперспирант со спиртом и синтетической отдушкой.";
+"product.bodywash.nivea.name" = "Nivea Sensitive Гель для душа";
+"product.bodywash.nivea.description" = "Гель для душа для чувствительной кожи с пантенолом и мягкой отдушкой.";
+
+// MARK: - Новые продукты (бытовые)
+"product.dishsoap.fairy.name" = "Fairy Platinum Средство для посуды";
+"product.dishsoap.fairy.description" = "Мощное средство для посуды с сульфатами, красителями и отдушкой.";
+"product.cleaner.mrproper.name" = "Mr. Proper Универсальный";
+"product.cleaner.mrproper.description" = "Универсальное чистящее средство с сильным ароматом и красителями.";
+"product.cleaner.frosch.name" = "Frosch Эко-очиститель";
+"product.cleaner.frosch.description" = "Эко-сертифицированное чистящее средство с эфирными маслами и чистым составом.";
+
+// MARK: - Детали новых продуктов
+"detail.lotion.body.type" = "Молочко для тела";
+"detail.lotion.garnier.purpose" = "Ежедневное увлажнение для нормальной и сухой кожи.";
+"detail.toothpaste.type" = "Зубная паста";
+"detail.toothpaste.colgate.purpose" = "Комплексная защита от кариеса и отбеливание.";
+"detail.deodorant.type" = "Дезодорант-антиперспирант";
+"detail.deodorant.rexona.purpose" = "Защита от пота и запаха на 48 часов для активного использования.";
+"detail.bodywash.type" = "Гель для душа";
+"detail.bodywash.nivea.purpose" = "Мягкое очищение чувствительной кожи с увлажняющим эффектом.";
+"detail.dishsoap.type" = "Средство для мытья посуды";
+"detail.dishsoap.fairy.purpose" = "Удаление жира и остатков пищи с посуды.";
+"detail.cleaner.type" = "Чистящее средство";
+"detail.cleaner.mrproper.purpose" = "Универсальная уборка кухни, ванной и полов.";
+"detail.cleaner.eco.type" = "Эко-чистящее средство";
+"detail.cleaner.frosch.purpose" = "Растительный состав для мягкой и эффективной ежедневной уборки.";

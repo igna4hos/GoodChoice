@@ -49,6 +49,16 @@ enum ProductKind: String, Hashable {
     case cream
     case shampoo
     case washing
+    case snack
+    case dairy
+    case soap
+    case manual
+}
+
+struct QRCart: Identifiable {
+    let id = UUID()
+    let nameKey: String
+    let productBarcodes: [String]
 }
 
 enum ProductDetails: Hashable {
