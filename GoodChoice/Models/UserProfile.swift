@@ -10,7 +10,7 @@ struct UserProfile: Identifiable, Hashable {
     var glutenSensitivity: Bool
     var sugarTracking: Bool
     var scanHistory: [ScanRecord]
-    var favouriteProductBarcodes: Set<String>
+    var favouriteProductBarcodes: [String]
 
     init(
         id: UUID = UUID(),
@@ -22,7 +22,7 @@ struct UserProfile: Identifiable, Hashable {
         glutenSensitivity: Bool = false,
         sugarTracking: Bool = false,
         scanHistory: [ScanRecord] = [],
-        favouriteProductBarcodes: Set<String> = []
+        favouriteProductBarcodes: [String] = []
     ) {
         self.id = id
         self.name = name

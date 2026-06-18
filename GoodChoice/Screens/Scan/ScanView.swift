@@ -15,7 +15,6 @@ struct ScanView: View {
     @State private var scanLineProgress: CGFloat = 0
     @State private var scanMode: ScanMode = .barcode
     @State private var selectedCart: QRCart?
-    @State private var showingManualEntry = false
 
     private var targets: [Product] {
         store.products.filter { $0.kind != .manual }
@@ -69,18 +68,6 @@ struct ScanView: View {
         .sheet(item: $selectedCart) { cart in
             QRCartSheet(cart: cart) {
                 selectedCart = nil
-            }
-            .environmentObject(store)
-        }
-        .sheet(isPresented: $showingManualEntry) {
-            ManualProductEntryView { name in
-                let product = store.addManualProduct(name: name)
-                let evaluation = store.evaluation(for: product)
-                showingManualEntry = false
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                    pendingProduct = nil // manual is already saved by addManualProduct
-                    selectedEvaluation = evaluation
-                }
             }
             .environmentObject(store)
         }
@@ -172,19 +159,6 @@ struct ScanView: View {
 
     private var topOverlay: some View {
         HStack {
-            Button {
-                showingManualEntry = true
-            } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 54, height: 54)
-                    .background(Circle().fill(.ultraThinMaterial))
-                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 1))
-                    .shadow(color: Color.black.opacity(0.14), radius: 16, x: 0, y: 10)
-            }
-            .buttonStyle(.plain)
-
             Spacer()
 
             Button {

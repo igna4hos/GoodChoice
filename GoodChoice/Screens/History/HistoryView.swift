@@ -7,6 +7,7 @@ struct HistoryView: View {
     @State private var selectedEvaluation: ProductEvaluation?
     @State private var searchText = ""
     @State private var showFavouritesOnly = false
+    @State private var showingProductSearch = false
 
     var body: some View {
         Group {
@@ -62,6 +63,13 @@ struct HistoryView: View {
         .background(AppTheme.background.ignoresSafeArea())
         .navigationTitle(Text("history.title"))
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    showingProductSearch = true
+                } label: {
+                    Image(systemName: "plus")
+                }
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Toggle(isOn: $showFavouritesOnly) {
@@ -79,6 +87,13 @@ struct HistoryView: View {
                     Image(systemName: "line.3.horizontal.decrease.circle")
                 }
             }
+        }
+        .sheet(isPresented: $showingProductSearch) {
+            ProductSearchView { product in
+                store.addToHistory(product)
+                showingProductSearch = false
+            }
+            .environmentObject(store)
         }
         .sheet(item: $selectedEvaluation) { evaluation in
             ProductEvaluationSheet(
@@ -127,25 +142,37 @@ struct HistoryView: View {
 
     private var filteredRecords: [ScanRecord] {
         let records = store.currentScanHistory
-        var result = records
-
-        if showFavouritesOnly {
-            result = result.filter { record in
-                store.isFavourite(barcode: record.productBarcode)
-            }
-        }
-
-        guard !searchText.isEmpty else { return result }
-        return result.filter { record in
+        guard !searchText.isEmpty else { return records }
+        return records.filter { record in
             guard let product = store.product(for: record.productBarcode) else { return false }
             let localizedName = store.localized(product.nameKey)
-            // For manual products the nameKey IS the name (not a localization key)
             let displayName = localizedName == product.nameKey ? product.nameKey : localizedName
             return displayName.localizedCaseInsensitiveContains(searchText)
         }
     }
 
     private var sections: [HistorySection] {
+        if showFavouritesOnly {
+            let favBarcodes = store.currentProfile?.favouriteProductBarcodes ?? []
+            guard !favBarcodes.isEmpty else { return [] }
+            let filteredBarcodes: [String]
+            if !searchText.isEmpty {
+                filteredBarcodes = favBarcodes.filter { barcode in
+                    guard let product = store.product(for: barcode) else { return false }
+                    let name = store.localized(product.nameKey)
+                    let display = name == product.nameKey ? product.nameKey : name
+                    return display.localizedCaseInsensitiveContains(searchText)
+                }
+            } else {
+                filteredBarcodes = favBarcodes
+            }
+            guard !filteredBarcodes.isEmpty else { return [] }
+            let records = filteredBarcodes.enumerated().map { idx, barcode in
+                ScanRecord(productBarcode: barcode, scannedAt: Date(timeIntervalSince1970: Double(idx)))
+            }
+            return [HistorySection(title: store.localized("history.filter.favourites"), records: records)]
+        }
+
         switch sortOption {
         case .date:
             let grouped = Dictionary(grouping: filteredRecords) { Calendar.current.startOfDay(for: $0.scannedAt) }

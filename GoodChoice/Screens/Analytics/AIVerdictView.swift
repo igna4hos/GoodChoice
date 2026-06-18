@@ -28,19 +28,16 @@ struct AIVerdictView: View {
     }
 
     private var otherUsersBuy: String {
-        // Simulate "what others buy" data based on categories
-        let topCategories = report.categoryAnalytics.prefix(2).map { store.localized($0.category.titleKey) }
-        if topCategories.isEmpty { return "—" }
         let others: [String]
         switch report.categoryAnalytics.first?.category {
         case .food:
-            others = [store.localized("product.dairy.biomax.name"), store.localized("product.bread.donskoy.name")]
+            others = [store.localized("product.caesar.samokat.name"), store.localized("product.ham.imperium.name")]
         case .cosmetics:
-            others = [store.localized("product.bodywash.nivea.name"), store.localized("product.toothpaste.colgate.name")]
+            others = [store.localized("product.toothpaste.marvis.name"), store.localized("product.antiperspirant.deonica.name")]
         case .household:
-            others = [store.localized("product.cleaner.frosch.name"), store.localized("product.dishsoap.fairy.name")]
+            others = [store.localized("product.dishsoap.synergetic.name"), store.localized("product.dishsoap.aos.name")]
         case nil:
-            others = [store.localized("product.dairy.biomax.name")]
+            others = [store.localized("product.caesar.samokat.name")]
         }
         return others.joined(separator: ", ")
     }

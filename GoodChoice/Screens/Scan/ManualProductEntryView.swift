@@ -1,69 +1,92 @@
 import SwiftUI
 
-struct ManualProductEntryView: View {
+struct ProductSearchView: View {
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
 
-    let onAdd: (String) -> Void
+    let onSelect: (Product) -> Void
 
-    @State private var productName = ""
-    @FocusState private var isFocused: Bool
+    @State private var query = ""
+    @FocusState private var focused: Bool
+
+    private var results: [Product] {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty {
+            return store.hypeProducts()
+        }
+        return store.searchProducts(query: trimmed)
+    }
+
+    private var sectionTitle: String {
+        query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? store.localized("search.hype.title")
+            : store.localized("search.results.title")
+    }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                PremiumCard(padding: 20) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        Text("scan.manual.hint")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-
-                        TextField(LocalizedStringKey("scan.manual.placeholder"), text: $productName)
-                            .font(.headline)
-                            .padding(14)
-                            .background(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .fill(Color.black.opacity(0.05))
-                            )
-                            .focused($isFocused)
-                            .submitLabel(.done)
-                            .onSubmit { addIfValid() }
+            List {
+                if results.isEmpty {
+                    Section {
+                        HStack {
+                            Spacer()
+                            Text("history.empty.search")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                                .padding(.vertical, 20)
+                            Spacer()
+                        }
+                        .listRowBackground(Color.clear)
+                    }
+                } else {
+                    Section(sectionTitle) {
+                        ForEach(results) { product in
+                            Button {
+                                onSelect(product)
+                            } label: {
+                                ProductSearchRow(product: product)
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
                 }
-
-                Button {
-                    addIfValid()
-                } label: {
-                    Text("scan.manual.add")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 18)
-                        .background(
-                            AppTheme.premiumGradient,
-                            in: RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        )
-                }
-                .disabled(productName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-
-                Spacer()
             }
-            .padding(20)
-            .background(AppTheme.background.ignoresSafeArea())
-            .navigationTitle(Text("scan.manual.title"))
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(AppTheme.background)
+            .navigationTitle(Text("search.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("search.placeholder"))
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("scan.manual.cancel") { dismiss() }
+                    Button("search.cancel") { dismiss() }
                 }
             }
-            .onAppear { isFocused = true }
+            .onAppear { focused = true }
         }
     }
+}
 
-    private func addIfValid() {
-        let trimmed = productName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        onAdd(trimmed)
+private struct ProductSearchRow: View {
+    @EnvironmentObject private var store: AppStore
+    let product: Product
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ProductImageView(imageName: product.imageName, width: 44, height: 44, cornerRadius: 12)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(store.localized(product.nameKey))
+                    .font(.subheadline.weight(.semibold))
+                Text(store.localized(product.category.titleKey))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer()
+
+            ScoreBadgeView(score: store.evaluation(for: product).personalizedScore)
+        }
+        .padding(.vertical, 4)
     }
 }

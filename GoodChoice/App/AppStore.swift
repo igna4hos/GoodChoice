@@ -199,12 +199,20 @@ final class AppStore: ObservableObject {
 
     func toggleFavourite(barcode: String) {
         updateCurrentProfile { profile in
-            if profile.favouriteProductBarcodes.contains(barcode) {
-                profile.favouriteProductBarcodes.remove(barcode)
+            if let index = profile.favouriteProductBarcodes.firstIndex(of: barcode) {
+                profile.favouriteProductBarcodes.remove(at: index)
             } else {
-                profile.favouriteProductBarcodes.insert(barcode)
+                profile.favouriteProductBarcodes.append(barcode)
             }
         }
+    }
+
+    func searchProducts(query: String) -> [Product] {
+        productService.search(query: query)
+    }
+
+    func hypeProducts() -> [Product] {
+        productService.hypeProducts
     }
 
     func qrCarts() -> [QRCart] {

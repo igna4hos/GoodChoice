@@ -383,6 +383,115 @@
 // MARK: - Ручной продукт
 "product.manual.description" = "Товар добавлен вручную.";
 
+// MARK: - Поиск продуктов
+"search.title" = "Добавить продукт";
+"search.placeholder" = "Название или штрихкод";
+"search.hype.title" = "Трендовые";
+"search.results.title" = "Результаты";
+"search.cancel" = "Отмена";
+
+// MARK: - Новые продукты: шоколадные батончики
+"product.bar.kitkat.name" = "KitKat";
+"product.bar.kitkat.description" = "Хрустящий вафельный батончик в молочном шоколаде. Содержит пальмовое масло, пшеницу, сахар и лактозу.";
+"product.bar.step.name" = "Step Up батончик";
+"product.bar.step.description" = "Слоёный шоколадный батончик с умеренным уровнем сахара и пальмовым маслом в глазури.";
+"product.bar.mars.name" = "Mars";
+"product.bar.mars.description" = "Батончик с карамелью и нугой в шоколаде. Высокое содержание сахара и лактозы.";
+
+// MARK: - Новые продукты: салаты цезарь
+"product.caesar.yandex.name" = "Салат Цезарь Яндекс Еда";
+"product.caesar.yandex.description" = "Готовый салат Цезарь из кухни Яндекс Еда. Высокий белок, лёгкая заправка.";
+"product.caesar.samokat.name" = "Салат Цезарь Самокат";
+"product.caesar.samokat.description" = "Собранный салат Цезарь от Самоката с более чистым составом и высоким белком.";
+"product.caesar.magnit.name" = "Салат Цезарь Магнит";
+"product.caesar.magnit.description" = "Бюджетный Цезарь из Магнита. Содержит красители и немного больше добавленного сахара.";
+
+// MARK: - Новые продукты: чипсы
+"product.chips.lays.name" = "Lay's Классические";
+"product.chips.lays.description" = "Классические картофельные чипсы с пальмовым маслом, красителями и высокой калорийностью.";
+"product.chips.potato.name" = "Картофельные чипсы натуральные";
+"product.chips.potato.description" = "Более простые чипсы с меньшим количеством добавок и умеренной калорийностью.";
+"product.chips.pringles.name" = "Pringles Original";
+"product.chips.pringles.description" = "Стековые чипсы с пшеничной мукой, пальмовым маслом и красителями.";
+
+// MARK: - Новые продукты: ветчина
+"product.ham.cherkizovo.name" = "Ветчина Черкизово";
+"product.ham.cherkizovo.description" = "Нарезанная варёная ветчина от Черкизово. Содержит красители и минимум добавленного сахара.";
+"product.ham.imperium.name" = "Ветчина Imperium Taste";
+"product.ham.imperium.description" = "Премиальная нарезка с более чистым составом и высоким содержанием белка.";
+"product.ham.remit.name" = "Ветчина Ремит";
+"product.ham.remit.description" = "Классическая нарезка со стандартным составом и умеренной калорийностью.";
+
+// MARK: - Новые продукты: макароны
+"product.pasta.barilla.name" = "Barilla Спагетти";
+"product.pasta.barilla.description" = "Спагетти из твёрдых сортов пшеницы от Barilla. Простой состав и высокий белок.";
+"product.pasta.baisad.name" = "Baisad Макароны";
+"product.pasta.baisad.description" = "Отечественные макароны из твёрдой пшеницы с чистым двухкомпонентным составом.";
+"product.pasta.pasteroni.name" = "Pasteroni Пенне";
+"product.pasta.pasteroni.description" = "Классические пенне из пшеницы и манной крупы твёрдых сортов.";
+
+// MARK: - Новые продукты: антиперспирант
+"product.antiperspirant.garnier.name" = "Garnier Mineral Антиперспирант";
+"product.antiperspirant.garnier.description" = "Спортивный антиперспирант с отдушкой, спиртом и диметиконом.";
+"product.antiperspirant.dry.name" = "Dry Idea Антиперспирант";
+"product.antiperspirant.dry.description" = "Лёгкий антиперспирант с отдушкой и спиртом для активного использования.";
+"product.antiperspirant.deonica.name" = "Deonica Sensitive Антиперспирант";
+"product.antiperspirant.deonica.description" = "Антиперспирант для чувствительной кожи с более лёгкой отдушкой и без спирта.";
+
+// MARK: - Новые продукты: зубная паста
+"product.toothpaste.dragon.name" = "Dragon Зубная паста";
+"product.toothpaste.dragon.description" = "Мягкая зубная паста с фтором и лёгкой отдушкой, без сульфатов.";
+"product.toothpaste.marvis.name" = "Marvis Зубная паста";
+"product.toothpaste.marvis.description" = "Премиальная паста с эфирными маслами и бессульфатной формулой.";
+
+// MARK: - Новые продукты: средство для посуды
+"product.dishsoap.synergetic.name" = "Synergetic Средство для посуды";
+"product.dishsoap.synergetic.description" = "Эко-средство для посуды на растительной основе с эфирными маслами. Гипоаллергенный профиль.";
+"product.dishsoap.aos.name" = "AOS Средство для посуды";
+"product.dishsoap.aos.description" = "Стандартное средство для посуды с сульфатами и отдушкой для ежедневного мытья.";
+
+// MARK: - Хайповые продукты
+"product.hype.cocacola_y3000.name" = "Coca-Cola Y3000";
+"product.hype.cocacola_y3000.description" = "Лимитированная футуристическая кола. Высокое содержание добавленного сахара и красителей.";
+"product.hype.cottage_cheese.name" = "Творожный сырок Ростагрокомплекс";
+"product.hype.cottage_cheese.description" = "Популярный творожный сырок с добавленным сахаром и лактозой.";
+"product.hype.icecream_67.name" = "Мороженое 67";
+"product.hype.icecream_67.description" = "Трендовое мороженое с живыми культурами, лактозой и высоким содержанием сахара.";
+
+// MARK: - Детали новых продуктов
+"detail.antiperspirant.type" = "Антиперспирант";
+"detail.antiperspirant.garnier.purpose" = "Защита от пота и запаха на 48 часов для спорта и активного отдыха.";
+"detail.antiperspirant.dry.purpose" = "Лёгкая 24-часовая защита для активной ежедневной рутины.";
+"detail.antiperspirant.deonica.purpose" = "Мягкая ежедневная защита для чувствительной кожи подмышек.";
+"detail.toothpaste.dragon.purpose" = "Комплексный уход за полостью рта и эмалью без сульфатов.";
+"detail.toothpaste.marvis.purpose" = "Премиальная защита и вкус с натуральными экстрактами эфирных масел.";
+"detail.dishsoap.eco.type" = "Эко-средство для посуды";
+"detail.dishsoap.synergetic.purpose" = "Растительный состав для безопасного обезжиривания посуды.";
+"detail.dishsoap.aos.purpose" = "Ежедневное мытьё посуды с быстрым расщеплением жира.";
+
+// MARK: - Рецепты
+"tips.video.watch" = "Смотреть рецепт на YouTube";
+"tips.recipe.fallback.title" = "Паста Алио э Олио";
+"tips.recipe.pasta_ham.title" = "Паста Карбонара";
+"tips.recipe.caesar_ham.title" = "Цезарь с ветчиной";
+"tips.recipe.pasta_alio.title" = "Алио э Олио";
+"tips.recipe.ham_sandwich.title" = "Сэндвич с ветчиной";
+"tips.recipe.caesar.title" = "Салат Цезарь";
+"tips.ingredient.pasta" = "Макароны";
+"tips.ingredient.ham" = "Ветчина";
+"tips.ingredient.caesar" = "Салат Цезарь";
+"tips.ingredient.cream" = "Жирные сливки";
+"tips.ingredient.parmesan" = "Пармезан";
+"tips.ingredient.garlic" = "Чеснок";
+"tips.ingredient.oliveoil" = "Оливковое масло";
+"tips.ingredient.chili" = "Перец чили";
+"tips.ingredient.parsley" = "Петрушка";
+"tips.ingredient.bread" = "Хлеб";
+"tips.ingredient.lettuce" = "Листья салата";
+"tips.ingredient.cheese" = "Сыр";
+"tips.ingredient.chicken" = "Куриное филе";
+"tips.ingredient.croutons" = "Крутоны";
+
 // MARK: - Новые продукты (еда)
 "product.snack.lays.name" = "Lay's Классические чипсы";
 "product.snack.lays.description" = "Классические картофельные чипсы с солью, пальмовым маслом и высокой калорийностью.";

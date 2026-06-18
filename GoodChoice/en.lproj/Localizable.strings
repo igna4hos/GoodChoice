@@ -383,6 +383,115 @@
 // MARK: - Manual product
 "product.manual.description" = "Manually added product.";
 
+// MARK: - Product search
+"search.title" = "Add Product";
+"search.placeholder" = "Name or barcode";
+"search.hype.title" = "Trending";
+"search.results.title" = "Results";
+"search.cancel" = "Cancel";
+
+// MARK: - New products: chocolate bars
+"product.bar.kitkat.name" = "KitKat";
+"product.bar.kitkat.description" = "Crispy wafer bar coated in milk chocolate. Contains palm oil, wheat, added sugar, and lactose.";
+"product.bar.step.name" = "Step Up Bar";
+"product.bar.step.description" = "Layered chocolate bar with a moderate sugar profile and palm oil in the coating.";
+"product.bar.mars.name" = "Mars";
+"product.bar.mars.description" = "Caramel and nougat bar dipped in chocolate. High in added sugar and lactose.";
+
+// MARK: - New products: caesar salads
+"product.caesar.yandex.name" = "Caesar Salad Yandex Eats";
+"product.caesar.yandex.description" = "Ready-made Caesar salad from Yandex Eats kitchen. High protein with a light dressing.";
+"product.caesar.samokat.name" = "Caesar Salad Samokat";
+"product.caesar.samokat.description" = "Pre-assembled Caesar salad from Samokat with a cleaner composition and higher protein.";
+"product.caesar.magnit.name" = "Caesar Salad Magnit";
+"product.caesar.magnit.description" = "Budget Caesar salad from Magnit store. Contains colorants and slightly more added sugar.";
+
+// MARK: - New products: chips
+"product.chips.lays.name" = "Lay's Classic";
+"product.chips.lays.description" = "Classic salted potato chips with palm oil, colorants, and a high calorie load.";
+"product.chips.potato.name" = "Potato Chips Natural";
+"product.chips.potato.description" = "Simpler potato chips with fewer additives and a moderate calorie count.";
+"product.chips.pringles.name" = "Pringles Original";
+"product.chips.pringles.description" = "Stacked chips with wheat flour, palm oil, and colorants. Processed snack profile.";
+
+// MARK: - New products: ham
+"product.ham.cherkizovo.name" = "Ham Cherkizovo";
+"product.ham.cherkizovo.description" = "Sliced cooked ham from Cherkizovo. Contains colorants and minimal added sugar.";
+"product.ham.imperium.name" = "Ham Imperium Taste";
+"product.ham.imperium.description" = "Premium sliced ham with a cleaner composition and higher protein per serving.";
+"product.ham.remit.name" = "Ham Remit";
+"product.ham.remit.description" = "Classic sliced ham with a standard composition and moderate calorie content.";
+
+// MARK: - New products: pasta
+"product.pasta.barilla.name" = "Barilla Spaghetti";
+"product.pasta.barilla.description" = "Durum wheat spaghetti from Barilla. Simple composition and high protein for pasta.";
+"product.pasta.baisad.name" = "Baisad Pasta";
+"product.pasta.baisad.description" = "Domestic durum wheat pasta with a clean two-ingredient composition.";
+"product.pasta.pasteroni.name" = "Pasteroni Penne";
+"product.pasta.pasteroni.description" = "Classic penne pasta with wheat and durum semolina, mild added sugar in some variants.";
+
+// MARK: - New products: antiperspirant
+"product.antiperspirant.garnier.name" = "Garnier Mineral Antiperspirant";
+"product.antiperspirant.garnier.description" = "Sport-grade antiperspirant with fragrance, alcohol, and dimethicone.";
+"product.antiperspirant.dry.name" = "Dry Idea Antiperspirant";
+"product.antiperspirant.dry.description" = "Lightweight antiperspirant with fragrance and alcohol for active use.";
+"product.antiperspirant.deonica.name" = "Deonica Sensitive Antiperspirant";
+"product.antiperspirant.deonica.description" = "Sensitive-skin antiperspirant with a lighter fragrance load and no alcohol.";
+
+// MARK: - New products: toothpaste
+"product.toothpaste.dragon.name" = "Dragon Toothpaste";
+"product.toothpaste.dragon.description" = "Gentle toothpaste with fluoride and light fragrance, no sulfates.";
+"product.toothpaste.marvis.name" = "Marvis Toothpaste";
+"product.toothpaste.marvis.description" = "Premium toothpaste with essential oils and a sulfate-free formula.";
+
+// MARK: - New products: dish soap
+"product.dishsoap.synergetic.name" = "Synergetic Dish Soap";
+"product.dishsoap.synergetic.description" = "Eco dish soap with plant-based ingredients and essential oils. Hypoallergenic profile.";
+"product.dishsoap.aos.name" = "AOS Dish Soap";
+"product.dishsoap.aos.description" = "Standard dish soap with sulfates and fragrance for everyday cleaning.";
+
+// MARK: - New products: hype
+"product.hype.cocacola_y3000.name" = "Coca-Cola Y3000";
+"product.hype.cocacola_y3000.description" = "Limited edition futuristic Coca-Cola. High in added sugar and colorants.";
+"product.hype.cottage_cheese.name" = "Cottage Cheese Rostagrokompleks";
+"product.hype.cottage_cheese.description" = "Popular cottage cheese product from Rostagrokompleks with added sugar and lactose.";
+"product.hype.icecream_67.name" = "Ice Cream 67";
+"product.hype.icecream_67.description" = "Trendy ice cream with live cultures, lactose, and high added sugar content.";
+
+// MARK: - New care details
+"detail.antiperspirant.type" = "Antiperspirant";
+"detail.antiperspirant.garnier.purpose" = "48-hour sweat and odor protection for sport and outdoor use.";
+"detail.antiperspirant.dry.purpose" = "Lightweight 24-hour protection for active daily routines.";
+"detail.antiperspirant.deonica.purpose" = "Gentle daily protection formulated for sensitive underarm skin.";
+"detail.toothpaste.dragon.purpose" = "Complete cavity and enamel care without sulfates.";
+"detail.toothpaste.marvis.purpose" = "Premium flavor and protection with natural essential oil extracts.";
+"detail.dishsoap.eco.type" = "Eco dish soap";
+"detail.dishsoap.synergetic.purpose" = "Plant-based grease removal safe for sensitive skin.";
+"detail.dishsoap.aos.purpose" = "Everyday dish cleaning with fast grease breakdown.";
+
+// MARK: - Tips recipes
+"tips.video.watch" = "Watch recipe on YouTube";
+"tips.recipe.fallback.title" = "Pasta Aglio e Olio";
+"tips.recipe.pasta_ham.title" = "Pasta Carbonara";
+"tips.recipe.caesar_ham.title" = "Caesar with Ham";
+"tips.recipe.pasta_alio.title" = "Aglio e Olio";
+"tips.recipe.ham_sandwich.title" = "Ham Sandwich";
+"tips.recipe.caesar.title" = "Caesar Salad";
+"tips.ingredient.pasta" = "Pasta";
+"tips.ingredient.ham" = "Ham";
+"tips.ingredient.caesar" = "Caesar Salad";
+"tips.ingredient.cream" = "Heavy cream";
+"tips.ingredient.parmesan" = "Parmesan";
+"tips.ingredient.garlic" = "Garlic";
+"tips.ingredient.oliveoil" = "Olive oil";
+"tips.ingredient.chili" = "Chili pepper";
+"tips.ingredient.parsley" = "Parsley";
+"tips.ingredient.bread" = "Bread";
+"tips.ingredient.lettuce" = "Lettuce";
+"tips.ingredient.cheese" = "Cheese";
+"tips.ingredient.chicken" = "Grilled chicken";
+"tips.ingredient.croutons" = "Croutons";
+
 // MARK: - New products (food)
 "product.snack.lays.name" = "Lay's Classic Chips";
 "product.snack.lays.description" = "Classic potato chips with salt, palm oil, and a higher calorie load.";

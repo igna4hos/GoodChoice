@@ -44,14 +44,19 @@ struct Product: Identifiable, Hashable {
 }
 
 enum ProductKind: String, Hashable {
-    case flakes
-    case yogurt
-    case cream
-    case shampoo
-    case washing
-    case snack
-    case dairy
-    case soap
+    // food
+    case bar
+    case caesar
+    case chips
+    case ham
+    case pasta
+    case hype
+    // cosmetics
+    case antiperspirant
+    case toothpaste
+    // household
+    case dishSoap
+    // meta
     case manual
 }
 
